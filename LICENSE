@@ -1,0 +1,34 @@
+PULPO — PROPRIETARY COMMERCIAL LICENSE
+
+Copyright (c) 2026 Amine. All rights reserved.
+
+1. SCOPE
+This repository (`pulpo`) contains public documentation, integration examples,
+and architectural specifications for Pulpo ("the Software"). The Software
+binaries, source code, and underlying runtime engine are proprietary commercial
+products owned exclusively by the copyright holder.
+
+2. COMMERCIAL LICENSE REQUIRED
+No license is granted by this document to copy, modify, redistribute, reverse
+engineer, decompile, disassemble, or deploy the Software binaries in production
+without a valid written Commercial License Agreement or Pilot Evaluation
+Agreement executed with the copyright holder.
+
+3. EVALUATION & AGENCY LICENSING
+Authorized agencies participating in a 48-Hour Silent Audit (`--simulate`) or
+holding an active Commercial Agency License may deploy the provided Software
+binaries strictly within the scope, seat/client limits, and duration specified
+in their executed agreement.
+
+4. RESTRICTIONS
+Except as expressly authorized in writing, you may not:
+  (a) Redistribute, sublicense, rent, lease, or resell the Software binaries.
+  (b) Reverse engineer, decompile, or attempt to extract source code from the
+      compiled Software binaries.
+  (c) Remove or alter any copyright, trademark, or proprietary notices.
+
+5. DISCLAIMER OF WARRANTY
+THE DOCUMENTATION AND ANY EVALUATION MATERIALS ARE PROVIDED "AS IS", WITHOUT
+WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE
+WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, AND
+NONINFRINGEMENT.
