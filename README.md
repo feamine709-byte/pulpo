@@ -97,7 +97,7 @@ Want to see how much your agency's n8n, Make, or MCP workflows are silently losi
 3. **Production Commercial Licensing (`--guard`):** Upgrade to a multi-client agency license with full deployment, per-workflow isolation, auto-failover, and tamper-evident `SHA-256` client compliance reporting.
 
 **To request a 48-Hour Silent Audit or Commercial Agency License:**
-Open a discussion or contact the maintainer via GitHub (`feamine709-byte`) with your workflow stack (n8n / Make / MCP) and approximate monthly LLM volume.
+Open a discussion or contact the maintainer via email (`feamine709@gmail.com`) or GitHub (`feamine709-byte`) with your workflow stack (n8n / Make / MCP) and approximate monthly LLM volume.
 
 ---
 
@@ -105,3 +105,12 @@ Open a discussion or contact the maintainer via GitHub (`feamine709-byte`) with 
 
 - **Security Policy:** See [SECURITY.md](SECURITY.md) for vulnerability disclosure and architecture guarantees.
 - **License:** Pulpo is commercial software distributed under a Proprietary Commercial License. See [LICENSE](LICENSE) for full terms.
+
+---
+
+## Official Website & Legal Policies
+
+- **Official Website:** https://feamine709-byte.github.io
+- **Terms of Service:** https://feamine709-byte.github.io/terms.html
+- **Privacy Policy:** https://feamine709-byte.github.io/privacy.html
+- **Refund Policy:** https://feamine709-byte.github.io/refund.html
