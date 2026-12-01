@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "pulpo-shield": {
+      "command": "pulpo",
+      "args": [
+        "--mcp-stdio",
+        "--data-dir",
+        ".dream-shield"
+      ]
+    }
+  }
+}
