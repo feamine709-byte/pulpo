@@ -1,4 +1,4 @@
-# Pulpo v1.0 — Deterministic AI/LLM Guard Proxy & Auto-Failover Shield for Automation Agencies
+# Pulpo v1.0 - Deterministic AI/LLM Guard Proxy & Auto-Failover Shield for Automation Agencies
 
 **Single-Binary Pure Safe Rust (~532 KB) | Zero External Dependencies | Zero Prompt Storage | Drop-In for n8n, Make, and MCP**
 
@@ -12,7 +12,7 @@ Pulpo is a local, deterministic LLM/n8n/MCP guard proxy and automatic failover s
 
 ### 1. Zero-Dependency Pure Rust Binary (`~532 KB`, `#![forbid(unsafe_code)]`)
 
-Traditional LLM gateways force agencies to maintain bloated multi-container stacks just to add rate limits and fallbacks. Pulpo compiles to a single `~532 KB` static-style native executable with `#![forbid(unsafe_code)]` and zero third-party runtime services — eliminating supply-chain attack surface and infrastructure overhead.
+Traditional LLM gateways force agencies to maintain bloated multi-container stacks just to add rate limits and fallbacks. Pulpo compiles to a single `~532 KB` static-style native executable with `#![forbid(unsafe_code)]` and zero third-party runtime services, eliminating supply-chain attack surface and infrastructure overhead.
 
 | Capability | Traditional LLM Gateways | Pulpo v1.0 |
 | :--- | :--- | :--- |
@@ -59,7 +59,7 @@ Enterprise and regulated agency clients demand verifiable security without sendi
 
 - **Zero Content Persistence:** Prompt and response bodies are never written to disk.
 - **Automatic DLP Redaction:** API keys, bearer tokens, and sensitive credentials are masked with `[REDACTED]` before hitting any log line.
-- **Cryptographic Audit Chain:** Every guard decision and failover event is appended to `.dream-shield/audit.log` in a FIPS 180-4 `SHA-256` hash chain. Verify integrity at any time:
+- **Cryptographic Audit Chain:** Every guard decision and failover event is appended to `.pulpo/audit.log` in a FIPS 180-4 `SHA-256` hash chain. Verify integrity at any time:
 
 ```bash
 ./pulpo --verify-audit
@@ -77,7 +77,7 @@ Point any OpenAI-compatible node in **n8n** or **Make** to your local or VPS Pul
 | Setting | Value |
 | :--- | :--- |
 | **Base URL** | `http://127.0.0.1:8069/v1` (or `http://<your-vps-ip>:8069/v1`) |
-| **Auth Header (`--guard` mode)** | `X-Shield-Key: <your_DREAM_SHIELD_AUTH_KEY>` |
+| **Auth Header (`--guard` mode)** | `X-Shield-Key: <your_PULPO_AUTH_KEY>` |
 | **Workflow Isolation Header** | `X-Shield-Channel: <client-or-workflow-name>` |
 
 See [examples/n8n-config.md](examples/n8n-config.md) for a step-by-step n8n & Make setup walkthrough and `.env` template.
@@ -90,14 +90,14 @@ Pulpo also runs as a local MCP JSON-RPC 2.0 `stdio` shield (`--mcp-stdio`) or au
 
 ## 48-Hour Silent Audit Offer for Automation Agencies
 
-Want to see how much your agency's n8n, Make, or MCP workflows are silently losing to retry loops and provider errors — with **zero risk to live production traffic**?
+Want to see how much your agency's n8n, Make, or MCP workflows are silently losing to retry loops and provider errors, with **zero risk to live production traffic**?
 
 1. **48-Hour Passive Deployment (`--simulate`):** We deploy Pulpo alongside your existing workflows in passive shadow mode. Zero requests are blocked.
 2. **Executive Savings Report (`--report`):** After 48 hours, you receive a verified breakdown of total requests, runaway loop events, provider errors, and exact USD wasted per workflow.
 3. **Production Commercial Licensing (`--guard`):** Upgrade to a multi-client agency license with full deployment, per-workflow isolation, auto-failover, and tamper-evident `SHA-256` client compliance reporting.
 
 **To request a 48-Hour Silent Audit or Commercial Agency License:**
-Open a discussion or contact the maintainer via email (`feamine709@gmail.com`) or GitHub (`feamine709-byte`) with your workflow stack (n8n / Make / MCP) and approximate monthly LLM volume.
+Contact the maintainer via email (`feamine709@gmail.com`) or GitHub (`feamine709-byte`) with your workflow stack (n8n / Make / MCP) and approximate monthly LLM volume.
 
 ---
 

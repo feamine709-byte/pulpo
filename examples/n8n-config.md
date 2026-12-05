@@ -9,9 +9,9 @@ Integrate Pulpo with your existing **n8n** or **Make** workflows in under 2 minu
 Place `.env` next to the `pulpo` (Linux) or `pulpo.exe` (Windows) binary:
 
 ```env
-SHIELD_BIND=127.0.0.1:8069
-SHIELD_DATA_DIR=.dream-shield
-DREAM_SHIELD_AUTH_KEY=replace_with_a_strong_random_secret
+PULPO_BIND=127.0.0.1:8069
+PULPO_DATA_DIR=.pulpo
+PULPO_AUTH_KEY=replace_with_a_strong_random_secret
 
 # Primary LLM Provider
 PRIMARY_BASE_URL=https://api.openai.com/v1
@@ -47,7 +47,7 @@ Once your 48-hour report (`./pulpo --report`) is reviewed, switch to active enfo
    ```
    *(If n8n runs in Docker on the same Linux host, use `http://host.docker.internal:8069/v1` or bind Pulpo to your private bridge interface.)*
 3. Add the following custom HTTP headers:
-   - `X-Shield-Key`: `<your DREAM_SHIELD_AUTH_KEY>` *(required in `--guard` mode)*
+   - `X-Shield-Key`: `<your PULPO_AUTH_KEY>` *(required in `--guard` mode)*
    - `X-Shield-Channel`: `<client_name>-<workflow_name>` *(isolates each workflow's loop detector and latency baseline)*
 
 ### Example `curl` Verification
@@ -74,7 +74,7 @@ curl -X POST http://127.0.0.1:8069/v1/chat/completions \
    ```
 3. Add headers:
    - `Content-Type`: `application/json`
-   - `X-Shield-Key`: `<your DREAM_SHIELD_AUTH_KEY>`
+   - `X-Shield-Key`: `<your PULPO_AUTH_KEY>`
    - `X-Shield-Channel`: `<scenario-name>`
 
 ---

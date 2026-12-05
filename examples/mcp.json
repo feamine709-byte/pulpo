@@ -5,7 +5,7 @@
       "args": [
         "--mcp-stdio",
         "--data-dir",
-        ".dream-shield"
+        ".pulpo"
       ]
     }
   }

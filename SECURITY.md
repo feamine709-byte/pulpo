@@ -8,7 +8,7 @@ Pulpo v1.0 is engineered for high-trust AI automation agencies and enterprise en
 - **Zero External Dependencies:** No third-party runtime databases, Python environments, or external npm/PyPI dependency trees.
 - **Zero Prompt/Response Disk Persistence:** User prompts and LLM response payloads are never written to disk.
 - **Automatic DLP Secret Redaction:** Sensitive API keys and bearer tokens are masked as `[REDACTED]` before logging.
-- **Tamper-Evident Audit Chain:** Every security decision and failover event is recorded in `.dream-shield/audit.log` using a FIPS 180-4 `SHA-256` hash chain, verifiable offline via `pulpo --verify-audit`.
+- **Tamper-Evident Audit Chain:** Every security decision and failover event is recorded in `.pulpo/audit.log` using a FIPS 180-4 `SHA-256` hash chain, verifiable offline via `pulpo --verify-audit`.
 - **Constant-Time Authentication:** Active `--guard` endpoints enforce `X-Shield-Key` validation using constant-time comparison.
 
 ## Supported Versions
