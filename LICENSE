@@ -15,10 +15,10 @@ without a valid written Commercial License Agreement or Pilot Evaluation
 Agreement executed with the copyright holder.
 
 3. EVALUATION & AGENCY LICENSING
-Authorized agencies participating in a 48-Hour Silent Audit (`--simulate`) or
-holding an active Commercial Agency License may deploy the provided Software
-binaries strictly within the scope, seat/client limits, and duration specified
-in their executed agreement.
+Authorized agencies participating in a paid 30-Day Production Pilot (`--simulate`
+/ `--guard`) or holding an active Commercial Agency License may deploy the
+provided Software binaries strictly within the scope, seat/client limits, and
+duration specified in their executed agreement.
 
 4. RESTRICTIONS
 Except as expressly authorized in writing, you may not:

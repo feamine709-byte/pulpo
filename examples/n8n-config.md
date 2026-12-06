@@ -24,13 +24,13 @@ FALLBACK_API_KEY=replace_with_fallback_api_key
 FALLBACK_MODEL=anthropic/claude-3.5-sonnet
 ```
 
-Start Pulpo in passive 48-hour audit mode first:
+Start Pulpo in passive Shadow / Simulate Mode first (included in the 30-Day Production Pilot; forwards all live traffic with zero blocking):
 
 ```bash
 ./pulpo --simulate
 ```
 
-Once your 48-hour report (`./pulpo --report`) is reviewed, switch to active enforcement and auto-failover:
+Once your Shadow Burn Report (`./pulpo --report`) is reviewed, switch to active enforcement and auto-failover:
 
 ```bash
 ./pulpo --guard

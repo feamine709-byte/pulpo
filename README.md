@@ -12,6 +12,18 @@ Pulpo is a commercial, zero-dependency Rust LLM/MCP runtime guardrail and Zero-D
 
 ---
 
+## Live Execution Demo & Verified Captures
+
+Unedited terminal recording captured directly from a live `pulpo` run showing Hit-3 mutating loop kill (`HTTP 429`), automatic `503` primary-to-fallback failover, Shadow Burn Report (`--report`), and FIPS 180-4 `SHA-256` verification (`--verify-audit`):
+
+![Pulpo Live n8n Loop Kill and Auto-Failover Demo](assets/02-pulpo-live-n8n-loop-failover-demo.gif)
+
+| Hit-3 Loop Kill & 503 Auto-Failover | Shadow Savings Report (`--report`) & Audit Check |
+| :---: | :---: |
+| ![Pulpo Hit-3 Loop Kill and Failover](assets/04-pulpo-hit3-loop-kill-and-failover.png) | ![Pulpo Shadow Savings Report](assets/05-pulpo-shadow-savings-report.png) |
+
+---
+
 ## Why Automation Agencies Choose Pulpo
 
 ### 1. Zero-Dependency Pure Rust Binary (`~532 KB`, `#![forbid(unsafe_code)]`)
@@ -32,7 +44,7 @@ Traditional LLM gateways force agencies to maintain bloated multi-container stac
 Before blocking a single live client request, run Pulpo in passive shadow mode to measure exactly how much money your agency is losing to silent agent loops and latency drift:
 
 ```bash
-# Run passive 48-hour shadow burn test (forwards all traffic, blocks nothing)
+# Run passive Shadow / Simulate Mode (forwards all traffic, blocks nothing)
 ./pulpo --simulate
 
 # Print executive USD savings & loop-waste summary from shadow_report.json
@@ -92,16 +104,27 @@ Pulpo also runs as a local MCP JSON-RPC 2.0 `stdio` shield (`--mcp-stdio`) or au
 
 ---
 
-## 48-Hour Silent Audit Offer for Automation Agencies
+## Two Clear Ways to Get Started
 
-Want to see how much your agency's n8n, Make, or MCP workflows are silently losing to retry loops and provider errors, with **zero risk to live production traffic**?
+Choose the path that fits your workflow right now:
 
-1. **48-Hour Passive Deployment (`--simulate`):** We deploy Pulpo alongside your existing workflows in passive shadow mode. Zero requests are blocked.
-2. **Executive Savings Report (`--report`):** After 48 hours, you receive a verified breakdown of total requests, runaway loop events, provider errors, and exact USD wasted per workflow.
-3. **Production Commercial Licensing (`--guard`):** Upgrade to a multi-client agency license with full deployment, per-workflow isolation, auto-failover, and tamper-evident `SHA-256` client compliance reporting.
+### Option 1: Safe Shadow Testing & 30-Day Production Pilot (`$300`, 100% Credited to `$2,400/yr`)
+Want to test Pulpo safely on live production workflows **without blocking a single client request**?
 
-**To request a 48-Hour Silent Audit or Commercial Agency License:**
+1. **Passive Shadow / Simulate Mode (`--simulate`):** Run Pulpo alongside your live n8n, Make, or MCP workflows with zero impact on production traffic. Nothing is blocked while Pulpo observes loops, latency drift, and provider errors.
+2. **Executive Shadow Burn Report (`--report`):** Review exact runaway loop counts, `429`/`5xx` failover opportunities, and estimated USD savings per workflow channel.
+3. **Active Production Enforcement (`--guard`):** Switch to `<4ms` hit-3 loop blocking, automatic failover, and offline `SHA-256` compliance auditing whenever you are ready.
+4. **Transparent Commercial Licensing:** The `$300` 30-Day Production Pilot fee is **100% credited** toward the `$2,400/year` Annual Agency License and backed by a **14-day refund guarantee**.
+
+**To start your `$300` 30-Day Production Pilot or Annual Agency License (`$2,400/yr`):**
 Contact the maintainer via email (`feamine709@gmail.com`) or GitHub (`feamine709-byte`) with your workflow stack (n8n / Make / MCP) and approximate monthly LLM volume.
+
+### Option 2: Try Our Free Open-Source Tool Immediately (Cicada, MIT License)
+Want to evaluate a **100% free, MIT-licensed open-source** pure-Rust execution firewall and MCP proxy right now?
+
+- **GitHub Repository:** https://github.com/feamine709-byte/cicada
+- **Install in One Line:** `cargo install --git https://github.com/feamine709-byte/cicada.git`
+- Includes universal MCP firewall proxying (`--mcp-proxy`), 3-strike loop circuit breaker, `[REDACTED]` DLP secret scrubbing, live `--monitor` Flight Recorder, and free importable n8n workflow templates.
 
 ---
 

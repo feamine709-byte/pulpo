@@ -27,4 +27,4 @@ Report security findings privately via **GitHub Security Advisories** (`Security
 2. Minimal reproduction steps or proof-of-concept configuration.
 3. Your Pulpo version and operating system (`linux-x64` or `windows-x64`).
 
-We aim to acknowledge all security reports within 48 hours and coordinate a verified patch for licensed deployments.
+We aim to acknowledge all security reports within 2 business days and coordinate a verified patch for licensed deployments.
