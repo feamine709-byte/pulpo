@@ -6,7 +6,7 @@ Pulpo is a commercial, zero-dependency Rust LLM/MCP runtime guardrail and Zero-D
 
 - **Official Website & Pricing:** https://feamine709-byte.github.io
 - **Pulpo vs LiteLLM / agentgateway / Bifrost:** https://feamine709-byte.github.io/pulpo-vs-litellm.html
-- **Free MIT Open-Source Core (Cicada):** https://github.com/feamine709-byte/cicada
+- **Free MIT Open-Source Core (Cicada) + 20 Free n8n Templates:** https://github.com/feamine709-byte/cicada/tree/main/examples/n8n-templates
 
 > **Note:** This repository is the official public documentation, integration guide, and commercial showcase for Pulpo. Production binaries (`linux-x64`, `windows-x64`) are distributed under commercial agency licensing.
 
