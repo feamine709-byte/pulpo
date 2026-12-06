@@ -1,8 +1,12 @@
 # Pulpo v1.0 - Deterministic AI/LLM Guard Proxy & Auto-Failover Shield for Automation Agencies
 
-**Single-Binary Pure Safe Rust (~532 KB) | Zero External Dependencies | Zero Prompt Storage | Drop-In for n8n, Make, and MCP**
+**Single-Binary Pure Safe Rust (~677 KB Linux / ~520 KB Windows) | 0.89-1.14 MB RAM | 0 External Crates | `#![forbid(unsafe_code)]` | Zero-Prompt Disk Storage**
 
-Pulpo is a local, deterministic LLM/n8n/MCP guard proxy and automatic failover shield built for AI automation agencies running production client workflows. Drop one standalone binary onto your VPS or workstation, point your n8n or Make `Base URL` to `http://127.0.0.1:8069/v1`, and eliminate runaway loop spend, upstream API downtime, and unverified audit trails in under two minutes.
+Pulpo is a commercial, zero-dependency Rust LLM/MCP runtime guardrail and Zero-Data-Retention (ZDR) failover proxy for **n8n**, **Make**, and **MCP** workflows. It kills mutating agent loops in `<4ms`, absorbs `429`/`5xx` cascades and Boiling-Frog EMA latency drift via auto-failover, writes zero prompts to disk, and maintains a tamper-evident `SHA-256` audit chain.
+
+- **Official Website & Pricing:** https://feamine709-byte.github.io
+- **Pulpo vs LiteLLM / agentgateway / Bifrost:** https://feamine709-byte.github.io/pulpo-vs-litellm.html
+- **Free MIT Open-Source Core (Cicada):** https://github.com/feamine709-byte/cicada
 
 > **Note:** This repository is the official public documentation, integration guide, and commercial showcase for Pulpo. Production binaries (`linux-x64`, `windows-x64`) are distributed under commercial agency licensing.
 
