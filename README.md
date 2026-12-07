@@ -1,6 +1,6 @@
 # Pulpo v1.0 - Deterministic AI/LLM Guard Proxy & Auto-Failover Shield for Automation Agencies
 
-**Single-Binary Pure Safe Rust (~677 KB Linux / ~520 KB Windows) | 0.89-1.14 MB RAM | 0 External Crates | `#![forbid(unsafe_code)]` | Zero-Prompt Disk Storage**
+**Single-Binary Pure Safe Rust (~505-693 KB across 5 Platforms) | 0.89-1.14 MB RAM | 0 External Crates | `#![forbid(unsafe_code)]` | Zero-Prompt Disk Storage**
 
 Pulpo is a commercial, zero-dependency Rust LLM/MCP runtime guardrail and Zero-Data-Retention (ZDR) failover proxy for **n8n**, **Make**, and **MCP** workflows. It kills mutating agent loops in `<4ms`, absorbs `429`/`5xx` cascades and Boiling-Frog EMA latency drift via auto-failover, writes zero prompts to disk, and maintains a tamper-evident `SHA-256` audit chain.
 
@@ -8,7 +8,7 @@ Pulpo is a commercial, zero-dependency Rust LLM/MCP runtime guardrail and Zero-D
 - **Pulpo vs LiteLLM / agentgateway / Bifrost:** https://feamine709-byte.github.io/pulpo-vs-litellm.html
 - **Free MIT Open-Source Core (Cicada) + 20 Free n8n Templates:** https://github.com/feamine709-byte/cicada/tree/main/examples/n8n-templates
 
-> **Note:** This repository is the official public documentation, integration guide, and commercial showcase for Pulpo. Production binaries (`linux-x64`, `windows-x64`) are distributed under commercial agency licensing.
+> **Note:** This repository is the official public documentation, integration guide, and commercial showcase for Pulpo. Production binaries (`linux-x64`, `linux-arm64`, `windows-x64`, `macos-arm64`, `macos-x64`) are distributed under commercial agency licensing.
 
 ---
 
@@ -32,7 +32,7 @@ Traditional LLM gateways force agencies to maintain bloated multi-container stac
 
 | Capability | Traditional LLM Gateways | Pulpo v1.0 |
 | :--- | :--- | :--- |
-| **Deployment Footprint** | Docker + Python + Redis + Postgres (500 MB - 2 GB+) | Single native binary (`~532 KB` Windows / `~693 KB` Linux) |
+| **Deployment Footprint** | Docker + Python + Redis + Postgres (500 MB - 2 GB+) | Single native binary (`~505-693 KB`, Linux/Win/macOS x64 & ARM64) |
 | **External Services Required** | Redis, Postgres, message queues, virtualenvs | **None** (100% self-contained) |
 | **Memory Safety** | Dynamic runtime / GC overhead | Pure Rust with `#![forbid(unsafe_code)]` |
 | **Supply-Chain Risk** | Hundreds of transitive npm/PyPI packages | **Zero** external runtime dependencies |
@@ -81,6 +81,17 @@ Enterprise and regulated agency clients demand verifiable security without sendi
 ./pulpo --verify-audit
 # Exits 0 (AUDIT_OK) if intact, or non-zero if a single byte was tampered with.
 ```
+
+### 5. Emergent Production Capabilities (Built Into the Single Binary)
+
+Beyond core loop killing and failover, Pulpo's zero-dependency architecture natively provides production hardening that typically requires multiple external services:
+
+- **Zero-Key Credential Isolation (`CORS`-Ready):** Clients authenticate only with `X-Shield-Key` while Pulpo injects `PRIMARY_API_KEY` server-side — keeping raw OpenAI/OpenRouter keys out of exported n8n JSON workflows and internal web tools.
+- **Anti-Obfuscation & Error-Spiral Immunity:** Strips invisible zero-width Unicode (`\u200B`–`\uFEFF`), normalizes dynamic IDs/UUIDs/timestamps to `<n>`, preserves legitimate multi-step human replies (`"yes"` / `"confirm"`), and catches `"try again"` error spirals even when upstream error messages change every turn.
+- **Cloud-to-Local Hybrid Failover (`TCP` Fast Path):** Pair a cloud primary (`https://api.openai.com/v1`) with a local `http://` fallback (`Ollama` / `vLLM`) routed directly over raw Rust `TcpStream` with zero subprocess overhead.
+- **Hardened Perimeter (`Lock-Free I/O`):** Rejects `gzip` decompression bombs (`HTTP 415`), drops `>2 MB` payloads before body allocation (`HTTP 413`), kills Slowloris stalls (`3s` read timeout), caps concurrency at `256` threads (`HTTP 503` shedding), and drops the engine lock during upstream network I/O.
+- **Instinctual Self-Healing & Paracrine Pre-Alert (`64-Byte` Colonies):** `1,000` cache-aligned (`64B`) colonies (`64 KB` RAM) with `10,000`-channel LRU tracking, lazy wall-clock scar decay, `Idle Dreaming` shadow dry-runs, and neighbor `Paracrine` early-warning (`15% -> 20%` inspection expansion).
+- **Live FinOps Alerting Endpoints:** Built-in JSON telemetry on `/health`, `/status`, and `/report` for 30-second integration with Uptime Kuma, Grafana, Datadog, or n8n Slack/Telegram alerts.
 
 ---
 
