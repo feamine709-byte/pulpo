@@ -149,6 +149,7 @@ Want to evaluate a **100% free, MIT-licensed open-source** pure-Rust execution f
 ## Official Website & Legal Policies
 
 - **Official Website:** https://feamine709-byte.github.io
+- **Partner & Reseller Program (`30%` Commission, Direct Bank Transfer):** https://feamine709-byte.github.io/partners.html — Earn `$720` per annual agency license with partner-code attribution (`$50` pilot discount for referred agencies). Email `feamine709@gmail.com` to request your partner code.
 - **Terms of Service:** https://feamine709-byte.github.io/terms.html
 - **Privacy Policy:** https://feamine709-byte.github.io/privacy.html
 - **Refund Policy:** https://feamine709-byte.github.io/refund.html
